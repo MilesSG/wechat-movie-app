@@ -1,0 +1,119 @@
+<!--pages/seat-select/seat-select.wxml-->
+<view class="container">
+  <!-- 场次信息 -->
+  <view class="showtime-header card">
+    <view class="showtime-info">
+      <view class="movie-title">{{movie.title}}</view>
+      <view class="cinema-info">
+        <text class="cinema-name">{{cinema.name}}</text>
+        <text class="hall-name">{{showtime.hall}}</text>
+      </view>
+      <view class="time-info">
+        <text class="showtime-date">{{showtime.date}}</text>
+        <text class="showtime-time">{{showtime.time}}</text>
+        <text class="showtime-type">{{showtime.type}}</text>
+      </view>
+    </view>
+    <view class="ticket-price">
+      <text class="price-symbol">¥</text>
+      <text class="price-number">{{showtime.price}}</text>
+      <text class="price-unit">/张</text>
+    </view>
+  </view>
+
+  <!-- 座位图例 -->
+  <view class="seat-legend card">
+    <view class="legend-title">座位图例</view>
+    <view class="legend-list">
+      <view class="legend-item">
+        <view class="seat-demo available"></view>
+        <text class="legend-text">可选</text>
+      </view>
+      <view class="legend-item">
+        <view class="seat-demo selected"></view>
+        <text class="legend-text">已选</text>
+      </view>
+      <view class="legend-item">
+        <view class="seat-demo sold"></view>
+        <text class="legend-text">已售</text>
+      </view>
+      <view class="legend-item">
+        <view class="seat-demo unavailable"></view>
+        <text class="legend-text">不可选</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 银幕 -->
+  <view class="screen-area">
+    <view class="screen">
+      <text class="screen-text">银幕</text>
+    </view>
+  </view>
+
+  <!-- 座位图 -->
+  <scroll-view class="seat-container" scroll-x="true" scroll-y="true">
+    <view class="seat-map" style="width: {{seatMapWidth}}rpx;">
+      <!-- 座位行 -->
+      <view class="seat-row" wx:for="{{seatMap}}" wx:key="row" wx:for-item="rowData" wx:for-index="rowIndex">
+        <!-- 行号 -->
+        <view class="row-label">{{rowData.rowLabel}}</view>
+        
+        <!-- 座位 -->
+        <view class="seat-list">
+          <view 
+            class="seat {{seat.status}}" 
+            wx:for="{{rowData.seats}}" 
+            wx:key="seatNumber"
+            wx:for-item="seat"
+            wx:for-index="seatIndex"
+            bindtap="onSeatTap"
+            data-row="{{rowIndex}}"
+            data-seat="{{seatIndex}}"
+          >
+            <text class="seat-number" wx:if="{{seat.status !== 'none'}}">{{seat.seatNumber}}</text>
+          </view>
+        </view>
+        
+        <!-- 右侧行号 -->
+        <view class="row-label">{{rowData.rowLabel}}</view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 选中座位信息 -->
+  <view class="selected-seats card" wx:if="{{selectedSeats.length > 0}}">
+    <view class="selected-title">已选座位</view>
+    <scroll-view class="selected-list" scroll-x="true" show-scrollbar="false">
+      <view class="selected-item" wx:for="{{selectedSeats}}" wx:key="id">
+        <text class="seat-info">{{item.rowLabel}}排{{item.seatNumber}}号</text>
+        <text class="remove-icon" style="color: #999;" bindtap="onRemoveSeat" data-seat-id="{{item.id}}">❌</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 购票须知 -->
+  <view class="notice card">
+    <view class="notice-title">购票须知</view>
+    <view class="notice-content">
+      <text class="notice-item">• 电影票售出后不可退换，请仔细核对场次信息</text>
+      <text class="notice-item">• 请提前30分钟到达影院取票入场</text>
+      <text class="notice-item">• 1.3米以下儿童免票，但需占座位请购票</text>
+      <text class="notice-item">• 为了您和他人的观影体验，请勿在影厅内大声喧哗</text>
+    </view>
+  </view>
+</view>
+
+<!-- 底部购票栏 -->
+<view class="bottom-bar" wx:if="{{selectedSeats.length > 0}}">
+  <view class="order-info">
+    <view class="seat-count">已选{{selectedSeats.length}}张票</view>
+    <view class="total-price">
+      <text class="price-symbol">¥</text>
+      <text class="price-number">{{totalPrice}}</text>
+    </view>
+  </view>
+  <view class="confirm-btn btn btn-primary" bindtap="onConfirmOrder">
+    确认选座
+  </view>
+</view>

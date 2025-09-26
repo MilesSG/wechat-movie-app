@@ -1,0 +1,94 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <view class="search-input" bindtap="onSearchTap">
+      <text class="search-icon">🔍</text>
+      <text class="search-placeholder">搜索电影、影院</text>
+    </view>
+  </view>
+
+  <!-- 轮播图 -->
+  <view class="banner-section">
+    <swiper class="banner-swiper" indicator-dots="true" autoplay="true" interval="3000" duration="500" indicator-color="rgba(255,255,255,0.5)" indicator-active-color="#FF5722">
+      <swiper-item wx:for="{{bannerMovies}}" wx:key="id">
+        <view class="banner-item" bindtap="onMovieTap" data-movie="{{item}}">
+          <view class="banner-image" style="background: linear-gradient(45deg, #FF5722, #FF8A65); display: flex; align-items: center; justify-content: center; color: white; font-size: 48rpx;">🎬</view>
+          <view class="banner-overlay">
+            <view class="banner-content">
+              <text class="banner-title">{{item.title}}</text>
+              <text class="banner-subtitle">{{item.englishTitle}}</text>
+              <view class="banner-rating">
+                <text class="rating-score">{{item.rating}}</text>
+                <text class="rating-text">分</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </swiper-item>
+    </swiper>
+  </view>
+
+  <!-- 正在热映 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">正在热映</text>
+      <view class="section-extra">
+        <text class="section-more">更多</text>
+        <text class="arrow-icon">▶</text>
+      </view>
+    </view>
+    
+    <scroll-view class="movie-scroll" scroll-x="true" show-scrollbar="false">
+      <view class="movie-list">
+        <view class="movie-item" wx:for="{{hotMovies}}" wx:key="id" bindtap="onMovieTap" data-movie="{{item}}">
+          <view class="movie-poster">
+            <view class="poster-image" style="background: linear-gradient(45deg, #FF5722, #FF8A65); display: flex; align-items: center; justify-content: center; color: white; font-size: 36rpx;">🎬</view>
+            <view class="movie-rating">
+              <text class="rating-score">{{item.rating}}</text>
+            </view>
+          </view>
+          <view class="movie-info">
+            <text class="movie-title">{{item.title}}</text>
+            <text class="movie-genre">{{item.genre}}</text>
+            <view class="movie-price">
+              <text class="price-symbol">¥</text>
+              <text class="price-value">{{item.price}}</text>
+              <text class="price-unit">起</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 即将上映 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">即将上映</text>
+      <view class="section-extra">
+        <text class="section-more">更多</text>
+        <text class="arrow-icon">▶</text>
+      </view>
+    </view>
+    
+    <view class="upcoming-list">
+      <view class="upcoming-item card" wx:for="{{upcomingMovies}}" wx:key="id" bindtap="onMovieTap" data-movie="{{item}}">
+        <view class="upcoming-poster" style="background: linear-gradient(45deg, #FF5722, #FF8A65); display: flex; align-items: center; justify-content: center; color: white; font-size: 24rpx;">🎬</view>
+        <view class="upcoming-content">
+          <text class="upcoming-title">{{item.title}}</text>
+          <text class="upcoming-subtitle">{{item.englishTitle}}</text>
+          <text class="upcoming-genre">{{item.genre}}</text>
+          <text class="upcoming-date">{{item.releaseDate}} 上映</text>
+          <view class="upcoming-rating">
+            <text class="rating-label">想看</text>
+            <text class="rating-count">{{item.wantCount || 0}}人想看</text>
+          </view>
+        </view>
+        <view class="upcoming-action">
+          <view class="btn btn-outline btn-small">想看</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,300 @@
+/* pages/index/index.wxss */
+
+.container {
+  padding: 0;
+  background-color: #f5f5f5;
+}
+
+/* 搜索栏 */
+.search-bar {
+  padding: 20rpx;
+  background-color: #FF5722;
+}
+
+.search-input {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 30rpx;
+  background-color: rgba(255, 255, 255, 0.9);
+  border-radius: 50rpx;
+}
+
+.search-icon {
+  margin-right: 20rpx;
+}
+
+.search-placeholder {
+  font-size: 28rpx;
+  color: #999;
+}
+
+/* 轮播图 */
+.banner-section {
+  margin-bottom: 30rpx;
+}
+
+.banner-swiper {
+  width: 100%;
+  height: 400rpx;
+}
+
+.banner-item {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.banner-image {
+  width: 100%;
+  height: 100%;
+}
+
+.banner-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+  padding: 60rpx 30rpx 30rpx;
+}
+
+.banner-content {
+  color: white;
+}
+
+.banner-title {
+  display: block;
+  font-size: 36rpx;
+  font-weight: 600;
+  margin-bottom: 10rpx;
+}
+
+.banner-subtitle {
+  display: block;
+  font-size: 24rpx;
+  opacity: 0.8;
+  margin-bottom: 20rpx;
+}
+
+.banner-rating {
+  display: flex;
+  align-items: baseline;
+}
+
+.banner-rating .rating-score {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #ff6b35;
+}
+
+.banner-rating .rating-text {
+  font-size: 24rpx;
+  margin-left: 5rpx;
+}
+
+/* 分区标题 */
+.section {
+  margin-bottom: 40rpx;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20rpx 20rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.section-extra {
+  display: flex;
+  align-items: center;
+}
+
+.section-more {
+  font-size: 24rpx;
+  color: #999;
+  margin-right: 10rpx;
+}
+
+.arrow-icon {
+  transform: rotate(90deg);
+}
+
+/* 横向滚动电影列表 */
+.movie-scroll {
+  white-space: nowrap;
+}
+
+.movie-list {
+  display: flex;
+  padding: 0 20rpx;
+}
+
+.movie-item {
+  display: inline-block;
+  width: 220rpx;
+  margin-right: 20rpx;
+  vertical-align: top;
+}
+
+.movie-item:last-child {
+  margin-right: 20rpx;
+}
+
+.movie-poster {
+  position: relative;
+  width: 220rpx;
+  height: 300rpx;
+  border-radius: 12rpx;
+  overflow: hidden;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.15);
+  margin-bottom: 15rpx;
+}
+
+.poster-image {
+  width: 100%;
+  height: 100%;
+}
+
+.movie-rating {
+  position: absolute;
+  top: 10rpx;
+  left: 10rpx;
+  background-color: rgba(0, 0, 0, 0.7);
+  color: white;
+  padding: 8rpx 12rpx;
+  border-radius: 20rpx;
+  font-size: 22rpx;
+}
+
+.movie-rating .rating-score {
+  font-weight: 600;
+}
+
+.movie-info {
+  padding: 0 5rpx;
+}
+
+.movie-title {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 8rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.movie-genre {
+  display: block;
+  font-size: 22rpx;
+  color: #999;
+  margin-bottom: 10rpx;
+}
+
+.movie-price {
+  display: flex;
+  align-items: baseline;
+  color: #FF5722;
+  font-weight: 600;
+}
+
+.price-symbol {
+  font-size: 20rpx;
+}
+
+.price-value {
+  font-size: 28rpx;
+}
+
+.price-unit {
+  font-size: 20rpx;
+  margin-left: 5rpx;
+}
+
+/* 即将上映列表 */
+.upcoming-list {
+  padding: 0 20rpx;
+}
+
+.upcoming-item {
+  display: flex;
+  align-items: center;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.upcoming-poster {
+  width: 120rpx;
+  height: 160rpx;
+  border-radius: 8rpx;
+  margin-right: 30rpx;
+  flex-shrink: 0;
+}
+
+.upcoming-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.upcoming-title {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 8rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.upcoming-subtitle {
+  display: block;
+  font-size: 24rpx;
+  color: #666;
+  margin-bottom: 10rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.upcoming-genre {
+  display: block;
+  font-size: 22rpx;
+  color: #999;
+  margin-bottom: 8rpx;
+}
+
+.upcoming-date {
+  display: block;
+  font-size: 22rpx;
+  color: #FF5722;
+  margin-bottom: 10rpx;
+}
+
+.upcoming-rating {
+  display: flex;
+  align-items: center;
+}
+
+.rating-label {
+  font-size: 22rpx;
+  color: #999;
+  margin-right: 10rpx;
+}
+
+.rating-count {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.upcoming-action {
+  flex-shrink: 0;
+  margin-left: 20rpx;
+}

@@ -1,0 +1,152 @@
+<!--pages/movie-detail/movie-detail.wxml-->
+<view class="container">
+  <!-- 电影海报和基本信息 -->
+  <view class="movie-header">
+    <view class="background-poster" style="background: linear-gradient(45deg, #FF5722, #FF8A65);"></view>
+    <view class="header-overlay">
+      <view class="movie-main">
+        <view class="movie-poster" style="background: linear-gradient(45deg, #FF5722, #FF8A65); display: flex; align-items: center; justify-content: center; color: white; font-size: 48rpx;">🎬</view>
+        <view class="movie-info">
+          <text class="movie-title">{{movie.title}}</text>
+          <text class="movie-subtitle">{{movie.englishTitle}}</text>
+          <view class="movie-rating">
+            <text class="rating-score">{{movie.rating}}</text>
+            <text class="rating-text">分</text>
+          </view>
+          <view class="movie-tags">
+            <text class="tag">{{movie.genre}}</text>
+            <text class="tag">{{movie.duration}}分钟</text>
+          </view>
+          <text class="release-date">{{movie.releaseDate}} 上映</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-buttons">
+    <view class="btn-group">
+      <view class="action-btn" bindtap="onWantToWatch">
+        <text class="btn-icon" style="color: {{isWanted ? '#FF5722' : '#999'}}">❤</text>
+        <text class="btn-text" style="color: {{isWanted ? '#FF5722' : '#999'}}">{{isWanted ? '已想看' : '想看'}}</text>
+      </view>
+      <view class="action-btn" bindtap="onShare">
+        <text class="btn-icon">📤</text>
+        <text class="btn-text">分享</text>
+      </view>
+    </view>
+    <view class="buy-ticket-btn btn btn-primary" bindtap="onBuyTicket">
+      <text>选座购票</text>
+    </view>
+  </view>
+
+  <!-- 剧情简介 -->
+  <view class="card">
+    <view class="card-header">
+      <text class="card-title">剧情简介</text>
+    </view>
+    <view class="card-body">
+      <text class="story-content" class="{{showFullStory ? '' : 'text-ellipsis-3'}}">{{movie.description}}</text>
+      <view class="story-toggle" bindtap="toggleStory" wx:if="{{movie.description && movie.description.length > 100}}">
+        <text class="toggle-text">{{showFullStory ? '收起' : '展开'}}</text>
+        <text class="toggle-icon" style="color: #FF5722; transform: rotate({{showFullStory ? '270deg' : '90deg'}})">▶</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 演职人员 -->
+  <view class="card">
+    <view class="card-header">
+      <text class="card-title">演职人员</text>
+    </view>
+    <view class="card-body">
+      <view class="cast-list">
+        <view class="cast-item">
+          <view class="cast-avatar">
+            <text class="avatar-text">导</text>
+          </view>
+          <view class="cast-info">
+            <text class="cast-name">{{movie.director}}</text>
+            <text class="cast-role">导演</text>
+          </view>
+        </view>
+        <view class="cast-item" wx:for="{{movie.actors}}" wx:key="*this">
+          <view class="cast-avatar">
+            <text class="avatar-text">演</text>
+          </view>
+          <view class="cast-info">
+            <text class="cast-name">{{item}}</text>
+            <text class="cast-role">演员</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 电影信息 -->
+  <view class="card">
+    <view class="card-header">
+      <text class="card-title">电影信息</text>
+    </view>
+    <view class="card-body">
+      <view class="info-list">
+        <view class="info-item">
+          <text class="info-label">类型</text>
+          <text class="info-value">{{movie.genre}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">时长</text>
+          <text class="info-value">{{movie.duration}}分钟</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">上映日期</text>
+          <text class="info-value">{{movie.releaseDate}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">导演</text>
+          <text class="info-value">{{movie.director}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">主演</text>
+          <text class="info-value">{{movie.actors.join(' / ')}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 相关推荐 -->
+  <view class="card" wx:if="{{relatedMovies.length > 0}}">
+    <view class="card-header">
+      <text class="card-title">相关推荐</text>
+    </view>
+    <view class="card-body">
+      <scroll-view class="related-scroll" scroll-x="true" show-scrollbar="false">
+        <view class="related-list">
+          <view class="related-item" wx:for="{{relatedMovies}}" wx:key="id" bindtap="onRelatedMovieTap" data-movie="{{item}}">
+            <view class="related-poster" style="background: linear-gradient(45deg, #FF5722, #FF8A65); display: flex; align-items: center; justify-content: center; color: white; font-size: 32rpx;">🎬</view>
+            <text class="related-title">{{item.title}}</text>
+            <view class="related-rating">
+              <text class="rating-score">{{item.rating}}</text>
+              <text class="rating-text">分</text>
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+</view>
+
+<!-- 底部购票按钮 -->
+<view class="bottom-bar">
+  <view class="price-info">
+    <text class="price-label">票价</text>
+    <view class="price-value">
+      <text class="price-symbol">¥</text>
+      <text class="price-number">{{movie.price}}</text>
+      <text class="price-unit">起</text>
+    </view>
+  </view>
+  <view class="buy-btn btn btn-primary" bindtap="onBuyTicket">
+    <text>选座购票</text>
+  </view>
+</view>

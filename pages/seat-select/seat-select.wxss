@@ -1,0 +1,392 @@
+/* pages/seat-select/seat-select.wxss */
+
+.container {
+  padding: 0 0 160rpx 0;
+  background-color: #f5f5f5;
+}
+
+/* 场次信息 */
+.showtime-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 30rpx;
+  margin: 20rpx;
+}
+
+.showtime-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.movie-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 12rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cinema-info {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.cinema-name {
+  font-size: 26rpx;
+  color: #666;
+  margin-right: 20rpx;
+}
+
+.hall-name {
+  font-size: 26rpx;
+  color: #666;
+  padding: 4rpx 12rpx;
+  background-color: #f0f0f0;
+  border-radius: 12rpx;
+}
+
+.time-info {
+  display: flex;
+  align-items: center;
+}
+
+.showtime-date {
+  font-size: 24rpx;
+  color: #999;
+  margin-right: 20rpx;
+}
+
+.showtime-time {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #FF5722;
+  margin-right: 15rpx;
+}
+
+.showtime-type {
+  font-size: 22rpx;
+  color: #FF5722;
+  padding: 4rpx 8rpx;
+  background-color: #fff2e8;
+  border-radius: 8rpx;
+}
+
+.ticket-price {
+  display: flex;
+  align-items: baseline;
+  color: #FF5722;
+  flex-shrink: 0;
+}
+
+.ticket-price .price-symbol {
+  font-size: 24rpx;
+  font-weight: 600;
+}
+
+.ticket-price .price-number {
+  font-size: 36rpx;
+  font-weight: 600;
+}
+
+.ticket-price .price-unit {
+  font-size: 22rpx;
+  margin-left: 5rpx;
+}
+
+/* 座位图例 */
+.seat-legend {
+  margin: 20rpx;
+  padding: 25rpx 30rpx;
+}
+
+.legend-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.legend-list {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.legend-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.seat-demo {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 8rpx;
+  margin-bottom: 10rpx;
+}
+
+.seat-demo.available {
+  background-color: #e8f5e8;
+  border: 2rpx solid #4CAF50;
+}
+
+.seat-demo.selected {
+  background-color: #FF5722;
+  border: 2rpx solid #FF5722;
+}
+
+.seat-demo.sold {
+  background-color: #f5f5f5;
+  border: 2rpx solid #ccc;
+}
+
+.seat-demo.unavailable {
+  background-color: transparent;
+  border: 2rpx dashed #ddd;
+}
+
+.legend-text {
+  font-size: 22rpx;
+  color: #666;
+}
+
+/* 银幕区域 */
+.screen-area {
+  display: flex;
+  justify-content: center;
+  margin: 40rpx 20rpx 20rpx;
+}
+
+.screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 500rpx;
+  height: 60rpx;
+  background: linear-gradient(135deg, #FF5722, #FF8A65);
+  border-radius: 30rpx;
+  box-shadow: 0 4rpx 12rpx rgba(255, 87, 34, 0.3);
+}
+
+.screen-text {
+  font-size: 24rpx;
+  color: white;
+  font-weight: 600;
+}
+
+/* 座位图 */
+.seat-container {
+  height: 600rpx;
+  margin: 0 20rpx;
+  background-color: white;
+  border-radius: 12rpx;
+  overflow: hidden;
+}
+
+.seat-map {
+  padding: 30rpx 20rpx;
+  min-width: 100%;
+}
+
+.seat-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.row-label {
+  width: 60rpx;
+  text-align: center;
+  font-size: 24rpx;
+  color: #999;
+  flex-shrink: 0;
+}
+
+.seat-list {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  gap: 8rpx;
+}
+
+.seat {
+  position: relative;
+  width: 45rpx;
+  height: 45rpx;
+  border-radius: 8rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.seat.available {
+  background-color: #e8f5e8;
+  border: 2rpx solid #4CAF50;
+}
+
+.seat.available:active {
+  transform: scale(0.95);
+}
+
+.seat.selected {
+  background-color: #FF5722;
+  border: 2rpx solid #FF5722;
+  animation: seat-select 0.3s ease;
+}
+
+.seat.sold {
+  background-color: #f5f5f5;
+  border: 2rpx solid #ccc;
+  pointer-events: none;
+}
+
+.seat.unavailable {
+  background-color: transparent;
+  border: 2rpx dashed #ddd;
+  pointer-events: none;
+}
+
+.seat.none {
+  background-color: transparent;
+  border: none;
+  pointer-events: none;
+}
+
+.seat-number {
+  font-size: 18rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.seat.selected .seat-number {
+  color: white;
+}
+
+.seat.sold .seat-number {
+  color: #999;
+}
+
+@keyframes seat-select {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+/* 已选座位 */
+.selected-seats {
+  margin: 20rpx;
+  padding: 25rpx 30rpx;
+}
+
+.selected-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.selected-list {
+  white-space: nowrap;
+}
+
+.selected-item {
+  display: inline-flex;
+  align-items: center;
+  padding: 12rpx 20rpx;
+  background-color: #fff2e8;
+  border-radius: 20rpx;
+  margin-right: 15rpx;
+}
+
+.seat-info {
+  font-size: 24rpx;
+  color: #FF5722;
+  margin-right: 10rpx;
+}
+
+.remove-icon {
+  flex-shrink: 0;
+}
+
+/* 购票须知 */
+.notice {
+  margin: 20rpx;
+  padding: 25rpx 30rpx;
+}
+
+.notice-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.notice-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.notice-item {
+  font-size: 24rpx;
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 12rpx;
+}
+
+.notice-item:last-child {
+  margin-bottom: 0;
+}
+
+/* 底部购票栏 */
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 25rpx 30rpx;
+  background-color: white;
+  border-top: 1px solid #f0f0f0;
+  box-shadow: 0 -4rpx 12rpx rgba(0, 0, 0, 0.1);
+  z-index: 100;
+}
+
+.order-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.seat-count {
+  font-size: 24rpx;
+  color: #666;
+  margin-bottom: 8rpx;
+}
+
+.total-price {
+  display: flex;
+  align-items: baseline;
+  color: #FF5722;
+}
+
+.total-price .price-symbol {
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.total-price .price-number {
+  font-size: 40rpx;
+  font-weight: 600;
+}
+
+.confirm-btn {
+  padding: 28rpx 50rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+}

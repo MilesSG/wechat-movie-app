@@ -1,0 +1,100 @@
+<!--pages/cinema-list/cinema-list.wxml-->
+<view class="container">
+  <!-- 电影信息头部 -->
+  <view class="movie-header">
+    <view class="movie-poster" style="background: linear-gradient(45deg, #FF5722, #FF8A65); display: flex; align-items: center; justify-content: center; color: white; font-size: 32rpx;">🎬</view>
+    <view class="movie-info">
+      <text class="movie-title">{{movie.title}}</text>
+      <view class="movie-meta">
+        <view class="movie-rating">
+          <text class="rating-score">{{movie.rating}}</text>
+          <text class="rating-text">分</text>
+        </view>
+        <text class="movie-duration">{{movie.duration}}分钟</text>
+      </view>
+      <text class="movie-genre">{{movie.genre}}</text>
+    </view>
+  </view>
+
+  <!-- 筛选栏 -->
+  <view class="filter-bar">
+    <view class="filter-item" bindtap="onDateFilter">
+      <text class="filter-label">日期</text>
+      <text class="filter-value">{{selectedDate}}</text>
+      <text class="filter-arrow">▼</text>
+    </view>
+    <view class="filter-item" bindtap="onAreaFilter">
+      <text class="filter-label">区域</text>
+      <text class="filter-value">不限</text>
+      <text class="filter-arrow">▼</text>
+    </view>
+    <view class="filter-item" bindtap="onTypeFilter">
+      <text class="filter-label">类型</text>
+      <text class="filter-value">不限</text>
+      <text class="filter-arrow">▼</text>
+    </view>
+  </view>
+
+  <!-- 影院列表 -->
+  <view class="cinema-list" wx:if="{{!isLoading && cinemas.length > 0}}">
+    <view class="cinema-item card" wx:for="{{cinemas}}" wx:key="id">
+      <!-- 影院信息 -->
+      <view class="cinema-header">
+        <view class="cinema-info">
+          <text class="cinema-name">{{item.name}}</text>
+          <text class="cinema-address">{{item.address}}</text>
+          <view class="cinema-features">
+            <text class="feature-tag" wx:for="{{item.facilities}}" wx:key="*this" wx:for-item="facility">{{facility}}</text>
+          </view>
+          <view class="cinema-meta">
+            <text class="cinema-distance">{{item.distance}}</text>
+            <view class="cinema-rating">
+              <text class="rating-score">{{item.rating}}</text>
+              <text class="rating-text">分</text>
+            </view>
+          </view>
+        </view>
+        <view class="cinema-price">
+          <view class="price-value">
+            <text class="price-symbol">¥</text>
+            <text class="price-number">{{item.ticketPrice}}</text>
+            <text class="price-unit">起</text>
+          </view>
+          <view class="phone-btn" bindtap="onPhoneCall" data-phone="{{item.phone}}">
+            <text style="color: #FF5722;">📞</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 排片时间 -->
+      <view class="showtimes">
+        <view class="showtime-date">
+          <text class="date-label">今日场次</text>
+          <text class="date-value">{{selectedDate}}</text>
+        </view>
+        <view class="showtime-list">
+          <view class="showtime-item" wx:for="{{item.showtimes}}" wx:key="time" bindtap="onSelectShowtime" data-cinema-id="{{item.id}}" data-showtime-index="{{index}}">
+            <text class="showtime-time">{{item.time}}</text>
+            <text class="showtime-hall">{{item.hall}}</text>
+            <text class="showtime-type">{{item.type}}</text>
+            <view class="showtime-price">
+              <text class="price-symbol">¥</text>
+              <text class="price-number">{{item.price}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading-state" wx:if="{{isLoading}}">
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{!isLoading && cinemas.length === 0}}">
+    <text class="empty-icon">🏬</text>
+    <text class="empty-text">暂无影院信息\n请稍后重试</text>
+  </view>
+</view>
