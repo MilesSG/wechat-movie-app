@@ -332,6 +332,58 @@ Page({
   },
 
   // 设置
+  // 测试影院列表页
+  onTestCinemaList: function() {
+    // 设置一个测试电影
+    const movies = wx.getStorageSync('movies') || []
+    if (movies.length > 0) {
+      const testMovie = movies[0] // 使用第一部电影做测试
+      app.globalData.selectedMovie = testMovie
+      
+      wx.navigateTo({
+        url: `/pages/cinema-list/cinema-list?movieId=${testMovie.id}`
+      })
+    } else {
+      wx.showToast({
+        title: '暂无电影数据',
+        icon: 'none'
+      })
+    }
+  },
+
+  // 测试座位选择页
+  onTestSeatSelect: function() {
+    // 设置测试数据
+    const movies = wx.getStorageSync('movies') || []
+    const cinemas = wx.getStorageSync('cinemas') || []
+    
+    if (movies.length > 0 && cinemas.length > 0) {
+      const testMovie = movies[0]
+      const testCinema = cinemas[0]
+      const testShowtime = {
+        time: '19:30',
+        hall: '1号厅',
+        type: '2D',
+        price: 45,
+        date: '12-25'
+      }
+      
+      // 设置全局数据
+      app.globalData.selectedMovie = testMovie
+      app.globalData.selectedCinema = testCinema
+      app.globalData.selectedShowtime = testShowtime
+      
+      wx.navigateTo({
+        url: `/pages/seat-select/seat-select?cinemaId=${testCinema.id}&showtimeIndex=0`
+      })
+    } else {
+      wx.showToast({
+        title: '暂无测试数据',
+        icon: 'none'
+      })
+    }
+  },
+
   onSettings: function() {
     wx.showToast({
       title: '功能开发中',

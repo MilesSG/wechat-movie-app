@@ -28,8 +28,13 @@ Page({
     }
     
     if (movie) {
+      // 添加海报URL
+      const posterUrl = `https://picsum.photos/id/${movie.id}/300/450`
       this.setData({
-        movie: movie
+        movie: {
+          ...movie,
+          posterUrl: posterUrl
+        }
       })
       app.globalData.selectedMovie = movie
       this.loadCinemaData()

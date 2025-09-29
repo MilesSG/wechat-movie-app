@@ -2,7 +2,7 @@
 <view class="container">
   <!-- 电影信息头部 -->
   <view class="movie-header">
-    <view class="movie-poster" style="background: linear-gradient(45deg, #FF5722, #FF8A65); display: flex; align-items: center; justify-content: center; color: white; font-size: 32rpx;">🎬</view>
+    <image class="movie-poster" src="{{movie.posterUrl}}" mode="aspectFill" lazy-load="true"></image>
     <view class="movie-info">
       <text class="movie-title">{{movie.title}}</text>
       <view class="movie-meta">

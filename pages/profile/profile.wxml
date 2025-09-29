@@ -118,6 +118,23 @@
     </view>
   </view>
 
+  <!-- 页面测试 -->
+  <view class="menu-section">
+    <view class="menu-title">页面测试</view>
+    <view class="menu-list">
+      <view class="menu-item" bindtap="onTestCinemaList">
+        <text class="menu-icon" style="color: #FF5722; font-size: 20rpx;">🏬</text>
+        <text class="menu-text">影院列表页测试</text>
+        <text class="arrow-icon">▶</text>
+      </view>
+      <view class="menu-item" bindtap="onTestSeatSelect">
+        <text class="menu-icon" style="color: #FF5722; font-size: 20rpx;">🎫</text>
+        <text class="menu-text">座位选择页测试</text>
+        <text class="arrow-icon">▶</text>
+      </view>
+    </view>
+  </view>
+
   <!-- 功能菜单 -->
   <view class="menu-section">
     <view class="menu-list">
