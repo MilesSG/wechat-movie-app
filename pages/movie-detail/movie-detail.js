@@ -37,8 +37,13 @@ Page({
     const movie = movies.find(m => m.id == movieId)
     
     if (movie) {
+      // 添加海报URL
+      const posterUrl = `https://picsum.photos/id/${movieId}/300/450`
       this.setData({
-        movie: movie
+        movie: {
+          ...movie,
+          posterUrl: posterUrl
+        }
       })
       app.globalData.selectedMovie = movie
       this.checkWantStatus()
@@ -68,13 +73,17 @@ Page({
     const movies = wx.getStorageSync('movies') || []
     const currentMovie = this.data.movie
     
-    // 筛选同类型的其他电影
+    // 筛选同类型的其他电影，并添加海报
     const relatedMovies = movies
       .filter(movie => 
         movie.id !== currentMovie.id && 
         movie.genre.split('/').some(genre => currentMovie.genre.includes(genre))
       )
       .slice(0, 6)
+      .map((movie, index) => ({
+        ...movie,
+        posterUrl: `https://picsum.photos/id/${movie.id + 100}/300/450`
+      }))
     
     this.setData({
       relatedMovies: relatedMovies

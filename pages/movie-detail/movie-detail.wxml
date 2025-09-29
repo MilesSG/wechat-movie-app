@@ -5,7 +5,7 @@
     <view class="background-poster" style="background: linear-gradient(45deg, #FF5722, #FF8A65);"></view>
     <view class="header-overlay">
       <view class="movie-main">
-        <view class="movie-poster" style="background: linear-gradient(45deg, #FF5722, #FF8A65); display: flex; align-items: center; justify-content: center; color: white; font-size: 48rpx;">🎬</view>
+        <image class="movie-poster" src="{{movie.posterUrl}}" mode="aspectFill" lazy-load="true"></image>
         <view class="movie-info">
           <text class="movie-title">{{movie.title}}</text>
           <text class="movie-subtitle">{{movie.englishTitle}}</text>
@@ -123,7 +123,7 @@
       <scroll-view class="related-scroll" scroll-x="true" show-scrollbar="false">
         <view class="related-list">
           <view class="related-item" wx:for="{{relatedMovies}}" wx:key="id" bindtap="onRelatedMovieTap" data-movie="{{item}}">
-            <view class="related-poster" style="background: linear-gradient(45deg, #FF5722, #FF8A65); display: flex; align-items: center; justify-content: center; color: white; font-size: 32rpx;">🎬</view>
+            <image class="related-poster" src="{{item.posterUrl}}" mode="aspectFill" lazy-load="true"></image>
             <text class="related-title">{{item.title}}</text>
             <view class="related-rating">
               <text class="rating-score">{{item.rating}}</text>

@@ -29,20 +29,42 @@ Page({
     try {
       const movies = wx.getStorageSync('movies') || []
       
+      // 免费图片资源池
+      const freeImageUrls = [
+        'https://picsum.photos/id/1/300/450',
+        'https://picsum.photos/id/10/300/450',
+        'https://picsum.photos/id/20/300/450',
+        'https://picsum.photos/id/30/300/450',
+        'https://picsum.photos/id/40/300/450',
+        'https://picsum.photos/id/50/300/450',
+        'https://picsum.photos/id/60/300/450',
+        'https://picsum.photos/id/70/300/450',
+        'https://picsum.photos/id/80/300/450',
+        'https://picsum.photos/id/90/300/450'
+      ]
+      
       if (movies.length > 0) {
-        // 轮播图：选择评分最高的5部电影
+        // 轮播图：选择评分最高的5部电影，并添加图片
         const bannerMovies = movies
           .sort((a, b) => b.rating - a.rating)
           .slice(0, 5)
+          .map((movie, index) => ({
+            ...movie,
+            posterUrl: freeImageUrls[index] || freeImageUrls[0]
+          }))
         
-        // 正在热映：选择前8部电影
-        const hotMovies = movies.slice(0, 8)
+        // 正在热映：选择前8部电影，并添加图片
+        const hotMovies = movies.slice(0, 8).map((movie, index) => ({
+          ...movie,
+          posterUrl: freeImageUrls[index] || freeImageUrls[index % freeImageUrls.length]
+        }))
         
-        // 即将上映：模拟即将上映的电影
-        const upcomingMovies = movies.slice(8, 10).map(movie => ({
+        // 即将上映：模拟即将上映的电影，并添加图片
+        const upcomingMovies = movies.slice(8, 10).map((movie, index) => ({
           ...movie,
           releaseDate: this.getUpcomingDate(),
-          wantCount: Math.floor(Math.random() * 10000) + 1000
+          wantCount: Math.floor(Math.random() * 10000) + 1000,
+          posterUrl: freeImageUrls[index + 8] || freeImageUrls[index]
         }))
 
         this.setData({

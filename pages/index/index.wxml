@@ -13,7 +13,7 @@
     <swiper class="banner-swiper" indicator-dots="true" autoplay="true" interval="3000" duration="500" indicator-color="rgba(255,255,255,0.5)" indicator-active-color="#FF5722">
       <swiper-item wx:for="{{bannerMovies}}" wx:key="id">
         <view class="banner-item" bindtap="onMovieTap" data-movie="{{item}}">
-          <view class="banner-image" style="background: linear-gradient(45deg, #FF5722, #FF8A65); display: flex; align-items: center; justify-content: center; color: white; font-size: 48rpx;">🎬</view>
+          <image class="banner-image" src="{{item.posterUrl}}" mode="aspectFill" lazy-load="true"></image>
           <view class="banner-overlay">
             <view class="banner-content">
               <text class="banner-title">{{item.title}}</text>
@@ -43,7 +43,7 @@
       <view class="movie-list">
         <view class="movie-item" wx:for="{{hotMovies}}" wx:key="id" bindtap="onMovieTap" data-movie="{{item}}">
           <view class="movie-poster">
-            <view class="poster-image" style="background: linear-gradient(45deg, #FF5722, #FF8A65); display: flex; align-items: center; justify-content: center; color: white; font-size: 36rpx;">🎬</view>
+            <image class="poster-image" src="{{item.posterUrl}}" mode="aspectFill" lazy-load="true"></image>
             <view class="movie-rating">
               <text class="rating-score">{{item.rating}}</text>
             </view>
@@ -74,7 +74,7 @@
     
     <view class="upcoming-list">
       <view class="upcoming-item card" wx:for="{{upcomingMovies}}" wx:key="id" bindtap="onMovieTap" data-movie="{{item}}">
-        <view class="upcoming-poster" style="background: linear-gradient(45deg, #FF5722, #FF8A65); display: flex; align-items: center; justify-content: center; color: white; font-size: 24rpx;">🎬</view>
+        <image class="upcoming-poster" src="{{item.posterUrl}}" mode="aspectFill" lazy-load="true"></image>
         <view class="upcoming-content">
           <text class="upcoming-title">{{item.title}}</text>
           <text class="upcoming-subtitle">{{item.englishTitle}}</text>
